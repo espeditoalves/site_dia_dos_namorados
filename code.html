@@ -228,7 +228,7 @@
 <!-- Floating Music Player -->
 <style>
   #music-player {
-    position: fixed; bottom: 24px; right: 24px; z-index: 50;
+    position: fixed; bottom: 16px; right: 16px; z-index: 50;
     display: flex; align-items: center; gap: 10px;
     background: #610000; color: #fff;
     padding: 10px 16px 10px 12px;
@@ -236,7 +236,12 @@
     box-shadow: 0 8px 32px -4px rgba(97,0,0,0.45);
     cursor: pointer; user-select: none;
     transition: box-shadow 0.3s, transform 0.2s;
-    min-width: 0;
+    min-width: 0; max-width: calc(100vw - 32px);
+  }
+  @media (max-width: 480px) {
+    .music-info { max-width: 110px; }
+    .music-title { font-size: 11px; }
+    .music-label { font-size: 8px; }
   }
   #music-player:hover { transform: translateY(-2px); box-shadow: 0 12px 36px -4px rgba(97,0,0,0.55); }
 
@@ -316,23 +321,43 @@
 <!-- TopAppBar -->
 <header class="w-full top-0 sticky bg-surface-bright dark:bg-surface-container-low border-b border-outline-variant dark:border-outline shadow-sm z-50 transition-all duration-300 ease-in-out">
 <div class="flex justify-between items-center px-gutter py-sm max-w-container-max mx-auto">
-<div class="flex items-center gap-sm">
-<span class="material-symbols-outlined text-primary dark:text-primary-fixed" style="font-variation-settings: 'FILL' 1;">favorite</span>
-<span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed italic">Você é Meu Tchan</span>
+  <div class="flex items-center gap-sm">
+    <span class="material-symbols-outlined text-primary dark:text-primary-fixed" style="font-variation-settings: 'FILL' 1;">favorite</span>
+    <span class="text-primary dark:text-primary-fixed italic font-bold" style="font-family:'Playfair Display',serif;font-size:clamp(1rem,3.5vw,2rem);line-height:1.2;">Você é Meu Tchan</span>
+  </div>
+  <nav class="hidden md:flex items-center gap-lg">
+    <a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary hover:text-primary transition-colors duration-300 font-body-md" href="#">Início</a>
+    <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md" href="#story">Nossa História</a>
+    <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md" href="#memorias">Nossas Memórias</a>
+    <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-body-md" href="#familia">Nossa Família</a>
+  </nav>
+  <button id="nav-toggle" class="md:hidden flex items-center" aria-label="Menu">
+    <span class="material-symbols-outlined text-primary dark:text-primary-fixed">menu</span>
+  </button>
 </div>
-<nav class="hidden md:flex items-center gap-lg">
-<a class="text-primary dark:text-primary-fixed font-bold border-b-2 border-primary hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 font-body-md" href="#">Início</a>
-<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 font-body-md" href="#story">Nossa História</a>
-<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 font-body-md" href="#memorias">Nossas Memórias</a>
-<a class="text-on-surface-variant dark:text-on-secondary-fixed-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-300 font-body-md" href="#familia">Nossa Família</a>
-</nav>
-<div class="flex items-center">
-<span class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer">menu</span>
+<!-- Mobile Nav Drawer -->
+<div id="mobile-nav" class="hidden md:hidden flex-col bg-surface-bright border-t border-outline-variant px-gutter py-sm gap-sm">
+  <a class="text-primary font-bold py-xs font-body-md" href="#" onclick="closeMobileNav()">Início</a>
+  <a class="text-on-surface-variant hover:text-primary py-xs font-body-md transition-colors" href="#story" onclick="closeMobileNav()">Nossa História</a>
+  <a class="text-on-surface-variant hover:text-primary py-xs font-body-md transition-colors" href="#memorias" onclick="closeMobileNav()">Nossas Memórias</a>
+  <a class="text-on-surface-variant hover:text-primary py-xs font-body-md transition-colors" href="#familia" onclick="closeMobileNav()">Nossa Família</a>
+  <a class="text-on-surface-variant hover:text-primary py-xs font-body-md transition-colors" href="#frase-final" onclick="closeMobileNav()">Nossa Mensagem</a>
 </div>
-</div>
+<script>
+  document.getElementById('nav-toggle').addEventListener('click', function() {
+    var nav = document.getElementById('mobile-nav');
+    nav.classList.toggle('hidden');
+    nav.classList.toggle('flex');
+  });
+  function closeMobileNav() {
+    var nav = document.getElementById('mobile-nav');
+    nav.classList.add('hidden');
+    nav.classList.remove('flex');
+  }
+</script>
 </header>
 <!-- Hero Section -->
-<section class="relative h-[751px] flex items-center justify-center overflow-hidden">
+<section class="relative min-h-[600px] h-[100svh] md:h-[751px] flex items-center justify-center overflow-hidden">
 <div class="absolute inset-0 z-0">
 <img alt="Romantic setup" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARd_g9jQ6syJ_StrV0Q45qpVXDdiWtGm7KutpBTNNAKDCgmj38GCYS3HTb7xlqMo-E6XO9MeZoVEl5drGEmE-ywsqvGKT7TU1Hi4gKS-i2r-v36pIDXAicIx-BlCiORfw4k1INL6fOXBtQxA5Hr-isEWynHs9h4kigSG6Hsq8TH-EsXfmaF5yj0cW8g0zsH4ac5EosUGtPVG2vlyJ0mnY0_e8ufHDGezidLeZIk6W0XF3T6SyZyyI1exL5sUhCrrLF0kvvle05_A"/>
 <div class="absolute inset-0 hero-gradient"></div>
@@ -393,7 +418,7 @@
 <div class="space-y-xl relative">
 <!-- Timeline Item 1 -->
 <div class="flex flex-col md:flex-row items-center justify-between gap-lg">
-<div class="w-full md:w-[45%] text-right order-2 md:order-1">
+<div class="w-full md:w-[45%] text-left md:text-right order-2 md:order-1">
 <div class="bg-surface-container-low p-md rounded-xl border border-outline-variant romantic-shadow transform hover:-translate-y-1 transition-transform">
 <span class="font-label-sm text-label-sm text-primary-container mb-xs block">05 DE ABRIL DE 2018</span>
 <h3 class="font-headline-md text-headline-md text-primary mb-sm"></h3>Nosso primeiro papo</h3>
@@ -405,7 +430,7 @@
 </div>
 <div class="w-full md:w-[45%] order-3">
 <div class="overflow-hidden rounded-xl shadow-lg border-4 border-white">
-<img alt="Dinner date" class="w-full h-[28rem] object-cover object-[center_20%] transition-transform duration-500 hover:scale-110"
+<img alt="Dinner date" class="w-full h-56 md:h-[28rem] object-cover object-[center_20%] transition-transform duration-500 hover:scale-110"
 src="img/2018_04_05_001.jpg"/>
 </div>
 </div>
@@ -414,7 +439,7 @@ src="img/2018_04_05_001.jpg"/>
 <div class="flex flex-col md:flex-row items-center justify-between gap-lg">
 <div class="w-full md:w-[45%] order-2 md:order-1">
 <div class="overflow-hidden rounded-xl shadow-lg border-4 border-white">
-<img alt="Nosso primeiro restaurante" class="w-full h-[28rem] object-cover object-[center_20%] transition-transform duration-500 hover:scale-110"
+<img alt="Nosso primeiro restaurante" class="w-full h-56 md:h-[28rem] object-cover object-[center_20%] transition-transform duration-500 hover:scale-110"
 src="img/2021_06_04_restaurante.jpg"/>
 </div>
 </div>
@@ -431,7 +456,7 @@ src="img/2021_06_04_restaurante.jpg"/>
 </div>
 <!-- Timeline Item 3 -->
 <div class="flex flex-col md:flex-row items-center justify-between gap-lg">
-<div class="w-full md:w-[45%] text-right order-2 md:order-1">
+<div class="w-full md:w-[45%] text-left md:text-right order-2 md:order-1">
 <div class="bg-surface-container-low p-md rounded-xl border border-outline-variant romantic-shadow transform hover:-translate-y-1 transition-transform">
 <span class="font-label-sm text-label-sm text-primary-container mb-xs block">01 DE JUNHO DE 2026</span>
 <h3 class="font-headline-md text-headline-md text-primary mb-sm">Nossa ultima foto Juntos</h3>
@@ -443,7 +468,7 @@ src="img/2021_06_04_restaurante.jpg"/>
 </div>
 <div class="w-full md:w-[45%] order-3">
 <div class="overflow-hidden rounded-xl shadow-lg border-4 border-white">
-<img alt="Travel memories" class="w-full h-[28rem] object-cover object-[center_35%] transition-all duration-500 hover:scale-110" style="filter: brightness(1.05) contrast(1.12) saturate(1.25);"
+<img alt="Travel memories" class="w-full h-56 md:h-[28rem] object-cover object-[center_35%] transition-all duration-500 hover:scale-110" style="filter: brightness(1.05) contrast(1.12) saturate(1.25);"
 src="img/2026_06_01.jpg"/>
 </div>
 </div>
